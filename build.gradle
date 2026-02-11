@@ -1,0 +1,128 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+  //versions across modules
+  ext {
+    ////////////////////////
+    // kotlin
+    ////////////////////////
+    kotlin_version = "2.2.20"
+    coroutines_version = "1.10.2"
+
+    ////////////////////////
+    // androidx jetpack
+    ////////////////////////
+    appcompat_version = "1.4.2"
+    core_version = "1.17.0"
+    activity_version = '1.5.0'
+    fragment_version = '1.5.0'
+    paging_version = '3.1.1'
+    biometric_version = "1.1.0"
+    room_version = '2.4.2'
+    lifecycle_version = '2.6.0'
+    lifecycle_arch_version = "2.1.0"
+    annotation_version = '1.4.0'
+    work_version = "2.7.1"
+    constraintlayout_version = '2.1.4'
+    nav_version = '2.8.0-beta06'
+    camerax_version = '1.1.0'
+    material_version = '1.6.1'
+    flexbox_version = '3.0.0'
+
+    ////////////////////////
+    // GMS, firebase
+    ////////////////////////
+    gms_version = '4.3.10'
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+    firebase_bom_version = "33.5.1"
+    firebase_crashlytics_project_gradle = "2.7.1" // for BoM 28.2.1
+
+    ////////////////////////
+    // etc
+    ////////////////////////
+    //test
+    junit_version = "4.13.2"
+    androidx_test_core = "1.4.0"
+    mockito_core_version = '4.3.1'
+    androidx_test_ext_junit = "1.1.3"
+    androidx_test_espresso = "3.4.0"
+
+    //rx
+    rx_java_version = "2.2.21"
+    rx_android_version = "2.1.1"
+
+    //gson
+    gson_version = '2.9.0'
+
+    //retrofit
+    retrofit_version = "2.9.0"
+    retrofit_gson_convertor = "2.9.0"
+    retrofit_adapter_rxjava = "2.9.0"
+    retrofit_logging_interceptor = "4.9.1"
+
+    //hyperlog
+    hyperlog_version = "0.0.10"
+
+    //QR code
+    zxing_android_version = '4.3.0'
+
+    //UIs
+    localization_version = '1.2.11'
+    lottie_version = '5.2.0'
+
+    ////////////////////////
+    // Spectra stuff
+    ////////////////////////
+    //spectra data type
+    spgw_type_version = "1.4.26"
+    spgw_dto_version = "2.0.1"
+    spapp_common_version = "1.4.21"
+    sp_apollo_sdk_version = "0.04.43"
+  }
+
+  repositories {
+    google()
+    mavenCentral()
+    maven { url 'https://dl.bintray.com/camerakit/camerakit-android' }
+    maven { url 'https://developer.huawei.com/repo/' }
+  }
+
+  dependencies {
+    classpath 'com.android.tools.build:gradle:8.9.1'
+    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    classpath "com.google.gms:google-services:$gms_version"
+    classpath "com.google.firebase:firebase-crashlytics-gradle:$firebase_crashlytics_project_gradle"
+    classpath "androidx.navigation:navigation-safe-args-gradle-plugin:$nav_version"
+    classpath 'com.github.kezong:fat-aar:1.3.8'
+
+    // Fix sealed classes are not supported issue for MinesecSDK 1.10.105.12-rc6
+    // Refs: https://stackoverflow.com/questions/73453524/what-is-causing-this-error-com-android-tools-r8-internal-nc-sealed-classes-are
+    classpath "com.android.tools:r8:8.2.42"
+    // NOTE: Do not place your application dependencies here; they belong
+    // in the individual module build.gradle files
+    classpath 'com.huawei.agconnect:agcp:1.5.2.300'
+  }
+}
+
+allprojects {
+  repositories {
+    google()
+    mavenCentral()
+
+    maven { url 'https://jitpack.io' }
+
+    // nexus maven
+    maven {
+      url = uri("https://nexus.spectratech.com/repository/maven-public/")
+      credentials {
+        username = "aveplus"
+        password = "g3PBDiecx!gvWX-2"
+      }
+    }
+    maven { url 'https://developer.huawei.com/repo/' }
+  }
+}
+
+task clean(type: Delete) {
+  delete rootProject.buildDir
+}

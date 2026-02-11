@@ -1,0 +1,206 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    //id 'com.google.gms.google-services'
+    //id 'com.google.firebase.crashlytics'
+    id 'androidx.navigation.safeargs.kotlin'
+}
+
+android {
+    namespace "com.spectratech.soepayecrtest"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.spectratech.soepay.sdktest"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        setProperty("archivesBaseName", "$applicationId-$versionName")
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        coreLibraryDesugaringEnabled = true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17.toString()
+    }
+
+    buildFeatures {
+        dataBinding true
+        // for view binding:
+        // viewBinding true
+    }
+
+    packagingOptions {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/DEPENDENCIES"
+            excludes += "/META-INF/LICENSE"
+            excludes += "/META-INF/LICENSE.txt"
+            excludes += "/META-INF/license.txt"
+            excludes += "/META-INF/NOTICE"
+            excludes += "/META-INF/NOTICE.txt"
+            excludes += "/META-INF/notice.txt"
+            excludes += "/META-INF/ASL2.0"
+            excludes += "lib/arm64-v8a/libc++_shared.so"
+            excludes += "/META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy.cacheDynamicVersionsFor 1, 'seconds'
+    resolutionStrategy.cacheChangingModulesFor 1, 'seconds'
+    /**
+     * Workaround of error in logcat:
+     * "Rejecting re-init on previously-failed class java.lang.Class<androidx.core.view.ViewCompat$2>: java.lang.NoClassDefFoundError: Failed resolution of: android/view/View$OnUnhandledKeyEventListener;"
+     */
+    resolutionStrategy.eachDependency { DependencyResolveDetails details ->
+        def requested = details.requested
+        if (requested.group == "androidx.appcompat") {
+            if (!requested.name.startsWith("multidex")) {
+                details.useVersion "1.+"
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation fileTree(dir: 'libs', include: ['*.aar'])
+
+    /*
+    // Spectra Libs
+    implementation ('com.spectratech.soepay:cardagentapollo:1.00.00.000-SNAPSHOT') {
+        changing = true
+        exclude group: "org.jetbrains.kotlinx", module: "kotlinx-serialization-runtime"
+        exclude group: "com.google.android", module: "flexbox"
+    }
+    implementation ('com.spectratech.soepay:cardagentminesec:1.00.00.000-SNAPSHOT') {
+        changing = true
+        exclude group: "org.bouncycastle", module: "bcprov-jdk15on"
+        exclude group: "org.bouncycastle", module: "bcpkix-jdk15on"
+    }
+    implementation ('com.spectratech.soepay:ecrlibrary:1.00.21-SNAPSHOT') {
+        changing = true
+    }
+    implementation ('com.spectratech.soepay:soepayapplib:1.04.06.0007-SNAPSHOT') {
+        changing = true
+        exclude group: "org.bouncycastle", module: "bcprov-jdk15on"
+        exclude group: "org.bouncycastle", module: "bcpkix-jdk15on"
+    }
+    implementation ('com.spectratech.soepay:soepaylib:1.00.00.000-SNAPSHOT') {
+        changing = true
+    }
+    implementation ('com.spectratech.soepay:cardagentmpp:1.00.00.000-SNAPSHOT') {
+        changing = true
+    }
+    implementation "com.spectratech:apollo-cardreader-sdk:${sp_apollo_sdk_version}@aar"
+     */
+
+    // Appo SDK lib
+//    /*
+    implementation ('com.spectratech.soepay:cardagentapollo:1.04.07.000-SNAPSHOT') {
+        changing = true
+        exclude group: "org.jetbrains.kotlinx", module: "kotlinx-serialization-runtime"
+        exclude group: "com.google.android", module: "flexbox"
+    }
+    implementation ('com.spectratech.soepay:cardagentminesec:1.04.07.000-SNAPSHOT') {
+        changing = true
+        exclude group: "org.bouncycastle", module: "bcprov-jdk15on"
+        exclude group: "org.bouncycastle", module: "bcpkix-jdk15on"
+    }
+    implementation ('com.spectratech.soepay:ecrlibrary:1.00.24-SNAPSHOT') {
+        changing = true
+    }
+    implementation ('com.spectratech.softpos.appo:soepayapplib:1.05.00.000-SNAPSHOT') {
+        changing = true
+        exclude group: "org.bouncycastle", module: "bcprov-jdk15on"
+        exclude group: "org.bouncycastle", module: "bcpkix-jdk15on"
+    }
+    implementation ('com.spectratech.soepay:soepaylib:1.04.07.000-SNAPSHOT') {
+        changing = true
+    }
+    implementation ('com.spectratech.soepay:cardagentmpp:1.04.07.000-SNAPSHOT') {
+        changing = true
+    }
+    implementation "com.spectratech:apollo-cardreader-sdk:${sp_apollo_sdk_version}@aar"
+//*/
+
+    // implementation 'com.spectratech:printercontrollers:0.00.30:apollotappos@aar'
+    implementation 'com.spectratech:printercontrollers:0.00.45-20250929093723:apollotappos@aar'
+
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    testImplementation "androidx.test:core:$androidx_test_core"
+    androidTestImplementation "androidx.test.ext:junit:$androidx_test_ext_junit"
+
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation "androidx.core:core-ktx:$core_version"
+    implementation "androidx.appcompat:appcompat:$appcompat_version"
+    implementation 'com.google.android.material:material:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
+
+    implementation "com.google.code.gson:gson:2.8.6"
+
+    //google / firebase
+    //noinspection GradleDependency
+    implementation 'com.google.android.gms:play-services-basement:18.0.0'
+    //noinspection GradleDependency
+    implementation 'com.google.android.gms:play-services-location:19.0.1'
+
+    // The Firebase Android BoM (Bill of Materials) enables you to manage all
+    // your Firebase library versions by specifying only one version — the BoM's version
+    implementation platform("com.google.firebase:firebase-bom:$firebase_bom_version")
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+  implementation 'com.google.firebase:firebase-analytics'
+  implementation 'com.google.firebase:firebase-messaging' //push notification
+  implementation 'com.google.firebase:firebase-config' //remote config
+  implementation 'com.google.firebase:firebase-crashlytics'
+  implementation 'com.google.firebase:firebase-inappmessaging-display'
+  implementation 'com.google.firebase:firebase-functions'
+  implementation 'com.google.firebase:firebase-auth'
+  implementation 'com.google.firebase:firebase-database'
+  implementation 'com.google.firebase:firebase-messaging-directboot:25.0.0'
+    // firebase, CloudAPI
+//    implementation 'com.google.firebase:firebase-functions'
+
+    // SDK v1.10.105.12 new requirement
+    implementation("com.google.android.play:integrity:1.3.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2")
+//    implementation("io.sentry:sentry-android:7.0.0")
+    implementation("org.slf4j:slf4j-api:2.0.9")
+    implementation("com.github.tony19:logback-android:3.0.0")
+
+    // DEBUG SDK for DEMO
+    debugImplementation("com.theminesec.sdk:minehades-stage:1.10.105.12.61") {
+        exclude group: "org.bouncycastle", module: "bcprov-jdk15on"
+        exclude group: "org.bouncycastle", module: "bcpkix-jdk15on"
+        exclude group: "org.apache.commons", module: "commons-lang3"
+        exclude group: "com.google.android.play", module: "core-common"
+    }
+
+    // RELEASE SDK for PROD
+    releaseImplementation("com.theminesec.sdk:minehades:1.10.105.12.61") {
+        exclude group: "org.bouncycastle", module: "bcprov-jdk15on"
+        exclude group: "org.bouncycastle", module: "bcpkix-jdk15on"
+        exclude group: "org.apache.commons", module: "commons-lang3"
+        exclude group: "com.google.android.play", module: "core-common"
+    }
+}
